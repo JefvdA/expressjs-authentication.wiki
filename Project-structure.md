@@ -21,6 +21,10 @@ The rest of the application is located in the [src](https://github.com/JefvdA/Ch
 * [routes](#routes)
 * [services](#services)
 
+<br>
+
+* [test](#tests)
+
 ## config
 Config files are used to declare static config-related strings and variables, used throughout the app. <br>
 For example, [auth.config.js](https://github.com/JefvdA/Chat-app-BE/blob/main/src/config/auth.config.js) exports variables like the jwtSecret, this way this static variable is easily accesible throughout the project.
@@ -88,3 +92,44 @@ That last parameter, the function, is just a function from the [controller](#con
 Services are the business layer of the app, this is where we run functions, like 'sign in' or 'registerUser', etc...
 
 **File naming**: services should always be named as following: `[uniquename].service.js`.
+
+## Tests
+In the root directory, there's sub-directory called "test". In here, all the tests are stored.
+
+### App.test.js
+The main test file here, is [app.test.js](https://github.com/JefvdA/Chat-app-BE/blob/main/test/app.test.js). In this main test file, we do all the database configuration for testing.
+
+At the bottom of this page, we import the tests from the other test files as follows: <br>
+```js
+// **********TESTS**********
+describe("Services", () => {
+    describe("authService", authServiceTest.bind(this));
+});
+```
+
+We make a new "describe" block for each type of file (service, controller, etc...). In here, we make another "describe" block for each file inside said sub-directory. We then bind to that test file (which we will see in the next steps).
+
+### Other tests
+The folder structure inside the "test" directory is the same as in the "src" directory. With in each sub-directory files for testing that type of file (service, controller, etc...)
+
+First, import [chai](https://www.npmjs.com/package/chai). Also use the expect assertion style.
+```js
+const chai = require("chai");
+
+// Assertion style
+const expect = chai.expect;
+```
+
+Inside a function "suite" write all your tests.
+```js
+// **********TESTS**********
+function suite() {
+}
+```
+
+At last, make sure to export this "suite" function. As this is what we will bind in the main app.test.js file
+```js
+module.exports = suite;
+```
+
+**File naming**: tests should always be named as following: `[uniquename].test.js`.
