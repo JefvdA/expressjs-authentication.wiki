@@ -1,3 +1,3 @@
-Welcome to the Chat-app-BE wiki!
+Welcome to the expressjs-authentication wiki!
 
 * [[Project structure|Project-structure]]
